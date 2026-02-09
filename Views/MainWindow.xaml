@@ -1,0 +1,52 @@
+﻿<Window x:Class="LabSemana3.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Contactos JSON"
+        Height="420"
+        Width="450"
+        Background="#F4F6F8"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+
+            <Button Content="➕ Agregar Contacto"
+                    Command="{Binding AgregarContactoCommand}"
+                    Margin="5"
+                    Padding="10"/>
+
+            <Button Content="📊 Contar"
+                    Command="{Binding ContarContactosCommand}"
+                    Margin="5"
+                    Padding="10"/>
+        </StackPanel>
+
+        <ListView Grid.Row="1"
+                  ItemsSource="{Binding Contactos}"
+                  Margin="0,10">
+
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Nombre"
+                                    DisplayMemberBinding="{Binding Nombre}"/>
+                    <GridViewColumn Header="Correo"
+                                    DisplayMemberBinding="{Binding Correo}"/>
+                    <GridViewColumn Header="Teléfono"
+                                    DisplayMemberBinding="{Binding Telefono}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <TextBlock Grid.Row="2"
+                   Text="{Binding Conteo, StringFormat=Total registros: {0}}"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+    </Grid>
+</Window>
